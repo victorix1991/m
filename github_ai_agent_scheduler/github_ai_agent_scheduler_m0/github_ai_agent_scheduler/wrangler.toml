@@ -1,0 +1,30 @@
+name = "github-ai-agent-scheduler"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ENVIRONMENT = "development"
+DEFAULT_SHARD_ID = "default"
+DEFAULT_EXECUTOR_ID = "executor-m0"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scheduler"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Add these only when the corresponding M1/M2 capability is actually implemented.
+# [[r2_buckets]]
+# binding = "OBJECTS"
+# bucket_name = "scheduler-objects"
+
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# [[durable_objects.bindings]]
+# name = "COORDINATOR"
+# class_name = "Coordinator"
+
+[observability]
+enabled = true
