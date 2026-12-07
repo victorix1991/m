@@ -15,6 +15,7 @@ IP_MAP = {
     "speedtest-tc.nea.kdns.fr": "49.234.200.146",  # Tencent SS
     "speedtest.xlat.kdns.fr": "148.135.121.38",    # CloudCone hy2 (moved 2026-11-23)
     "speedtest-tc.xlat.kdns.fr": "49.234.200.146", # Tencent SS (moved 2026-11-23)
+    "speedtest6.xlat.kdns.fr": "2607:f130:0:12a::a", # CloudCone hy2 IPv6-only (added 2026-12-07)
 }
 # hy2 cert SHA256 (hex, as in s/v2rayNG) -> SPKI SHA256 base64 (as in x/L×Box)
 PIN_MAP = {
@@ -33,10 +34,11 @@ def b64d(raw):
 
 
 def ip_of(host):
-    if host.replace(".", "").isdigit():
-        return host
+    if host.replace(".", "").isdigit() or ":" in host:
+        return f"[{host}]" if ":" in host else host
     if host in IP_MAP:
-        return IP_MAP[host]
+        ip = IP_MAP[host]
+        return f"[{ip}]" if ":" in ip else ip
     try:
         return socket.gethostbyname(host)
     except Exception:
