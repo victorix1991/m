@@ -15,7 +15,7 @@ IP_MAP = {
     "speedtest-tc.nea.kdns.fr": "49.234.200.146",  # Tencent SS
     "speedtest.xlat.kdns.fr": "148.135.121.38",    # CloudCone hy2 (moved 2026-11-23)
     "speedtest-tc.xlat.kdns.fr": "49.234.200.146", # Tencent SS (moved 2026-11-23)
-    "speedtest6.xlat.kdns.fr": "2607:f130:0:12a::a", # CloudCone hy2 IPv6-only (added 2026-12-07)
+    "speedtest6.xlat.kdns.fr": "speedtest6.xlat.kdns.fr", # AAAA-only; keep domain (L×Box drops [v6] literals) 2026-12-07
 }
 # hy2 cert SHA256 (hex, as in s/v2rayNG) -> SPKI SHA256 base64 (as in x/L×Box)
 PIN_MAP = {
