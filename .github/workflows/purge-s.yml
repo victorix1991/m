@@ -1,0 +1,17 @@
+name: purge-s
+# Muse 2026-12-07 (user): when s changes, purge jsDelivr cache for s. Nothing else.
+on:
+  push:
+    paths: [s]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Purge jsDelivr cache (s)
+        run: |
+          for p in "m@main/s" "m/s"; do
+            c=$(curl -s -m 30 -o /dev/null -w "%{http_code}" "https://purge.jsdelivr.net/gh/victorix1991/$p"); echo "purge $p $c"
+          done
